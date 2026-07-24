@@ -1,4 +1,5 @@
-#  Database Fundamentals — SQL, NoSQL & MySQL Data Types
+# Database Fundamentals — SQL, NoSQL & MySQL Data Types
+
 ---
 
 ## What even is a database vs a DBMS
@@ -81,15 +82,9 @@ This one confused me at first because of the three overlapping names.
 | Best for | fixed-size values, like a country code | normal text with varying length — names, emails, titles |
 
 ```mermaid
-flowchart LR
-    subgraph CHAR10 ["CHAR(10) storing 'Tanushree' (9 letters)"]
-        direction LR
-        c1[T]---c2[a]---c3[n]---c4[u]---c5[s]---c6[h]---c7[r]---c8[e]---c9[e]---c10[pad]
-    end
-    subgraph VARCHAR10 ["VARCHAR(255) storing the same name"]
-        direction LR
-        v1[T]---v2[a]---v3[n]---v4[u]---v5[s]---v6[h]---v7[r]---v8[e]---v9[e]
-    end
+flowchart TD
+    A["CHAR(10) storing Tanushree - 9 letters"] --> A1["T a n u s h r e e + 1 pad cell = 10 used"]
+    B["VARCHAR(255) storing Tanushree"] --> B1["T a n u s h r e e = 9 used, nothing wasted"]
 ```
 
 And **`STRING` isn't even a MySQL type** — it's a Sequelize thing. When I write `DataTypes.STRING` in a model, Sequelize converts it into `VARCHAR(255)` under the hood. So `STRING` is just the JS-side name for the same `VARCHAR` column MySQL actually creates.
@@ -130,5 +125,6 @@ This is the part I want to actually remember, not just note down.
 Basically: Sequelize saves me from writing SQL every day, but the day something breaks or I need to verify the truth directly, SQL is what actually saves me.
 
 ---
+
 
 ~**Tanushree**🪼
